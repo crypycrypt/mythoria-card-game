@@ -151,5 +151,6 @@ window.addEventListener('keydown', (e) => {
 });
 
 const shot = new URLSearchParams(location.search).get('shot');
+if (shot) stage.classList.add('shot-mode');
 if (shot) runShot(shot, { app, table, cinema, particles, show, overlay, goTitle, goAlbum, startMatch, renderEnd, card });
 else goTitle();
