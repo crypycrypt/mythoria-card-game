@@ -7,6 +7,9 @@ import { creatureSVG } from '../art/creatures.js';
 import { ICONS, elementIcon, utilityArt } from '../art/icons.js';
 import { unitStats, CHARGE_FULL } from '../engine/rules.js';
 
+/** The ATK badge: a red hexagon with a blade, so attack reads by shape and colour at a glance. */
+const ATK_BADGE = '<svg viewBox="0 0 24 24" class="ico"><path d="M12 1 L22 6.5 L22 17.5 L12 23 L2 17.5 L2 6.5 Z" fill="#c8231a" stroke="#ffb199" stroke-width="1.4"/><path d="M6 18 L17 7 M15 6 L18 9" stroke="#ffd2c4" stroke-width="1.6" opacity=".55"/></svg>';
+
 const partFlags = (parts) => ({
   weapon: parts.some((p) => card(p).slot === 'weapon'),
   armor: parts.some((p) => card(p).slot === 'armor'),
@@ -62,7 +65,7 @@ export function cardInner(id, unit = null, opts = {}) {
     <div class="skills">${skillLine(def, stats.skills)}</div>
     ${ult}
     <div class="stats">
-      <span class="stat atk${atkCls}">${ICONS.atk}<b>${stats.atk}</b></span>
+      <span class="stat atk${atkCls}">${ATK_BADGE}<b>${stats.atk}</b></span>
       <span class="stat def${defCls}">${ICONS.def}<b>${stats.def}</b></span>
       <span class="stat hp${hpCls}">${ICONS.hp}<b>${Math.max(0, stats.hp)}</b></span>
     </div>`;

@@ -1,39 +1,39 @@
 /* Card faces: rarity frames, the cost gem, element badge, art window, name, skill line and stat pills. */
-.card { position: absolute; left: 0; top: 0; width: 118px; height: 164px; border-radius: 9px; background: linear-gradient(#171a2b, #0a0b14); border: 2.5px solid var(--rc, #9aa7b8); box-shadow: 0 6px 14px #000a; transition: transform .42s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, filter .2s, opacity .3s; cursor: pointer; overflow: visible; user-select: none; font-size: 10px; }
+.card { position: absolute; left: 0; top: 0; width: 118px; height: 164px; border-radius: 9px; background: linear-gradient(#1d2136, #0a0b14 60%, color-mix(in srgb, var(--ec, #444) 25%, #0a0b14)); border: 3.5px solid var(--rc, #9aa7b8); box-shadow: 0 6px 14px #000a; transition: transform .42s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, filter .2s, opacity .3s; cursor: pointer; overflow: visible; user-select: none; font-size: 10px; }
 .album-grid .card, .new-card .card, .insp-card .card, .cine-card, .cast-card .card, .fuse-pair .card { position: relative; }
 .card.r-common { --rc: #9aa7b8; }
 .card.r-rare { --rc: #3fa2ff; }
 .card.r-epic { --rc: #c26bff; }
 .card.r-legendary { --rc: #ffb020; box-shadow: 0 0 14px #ffb02077, 0 6px 14px #000a; }
 .card.r-mythic { --rc: #ff3d7f; border-image: linear-gradient(135deg, #ff3d7f, #ffe14d, #38d9ff, #b45cff) 1; border-radius: 0; box-shadow: 0 0 18px #ff3d7f99, 0 6px 14px #000a; }
-.card .art { position: absolute; left: 3px; right: 3px; top: 3px; height: 74px; border-radius: 6px 6px 2px 2px; overflow: hidden; background: #000; }
+.card .art { position: absolute; left: 4px; right: 4px; top: 4px; height: 100px; border-radius: 6px 6px 3px 3px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px var(--ec, #ffffff33); }
 .card .art svg { width: 100%; height: 100%; display: block; }
-.card .cost { position: absolute; left: -9px; top: -9px; width: 30px; height: 32px; display: grid; place-items: center; font-size: 17px; font-weight: 900; color: #fff; z-index: 3;
-  background: linear-gradient(#b9a6ff, #5a3cff); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); text-shadow: 0 1px 2px #000; }
-.card .elem, .card .kind-badge { position: absolute; right: -7px; top: -7px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #0b0d18; border: 2px solid var(--rc); z-index: 3; }
-.card .kind-badge .ico { width: 16px; height: 16px; }
-.card .name { position: absolute; left: 4px; right: 4px; top: 79px; font-size: 10.5px; font-weight: 900; line-height: 12px; height: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; color: #fff; letter-spacing: .3px; }
-.card .rarity-tag { position: absolute; left: 0; right: 0; top: 92px; font-size: 7.5px; text-align: center; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
-.card .skills { position: absolute; left: 4px; right: 4px; top: 103px; font-size: 8.5px; text-align: center; color: #9fd8ff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.card .ult-line { position: absolute; left: 4px; right: 4px; top: 114px; font-size: 8px; text-align: center; color: #ffe14d; white-space: nowrap; overflow: hidden; }
+.card::after { content: ''; position: absolute; inset: 2px; border: 1px solid var(--ec, #ffffff33); border-radius: 7px; pointer-events: none; opacity: .7; }
+.card .name { position: absolute; left: 3px; right: 3px; top: 103px; padding-top: 2px; font-size: 10.5px; font-weight: 900; line-height: 13px; height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; color: #fff; letter-spacing: .3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ec, #888) 55%, #0a0b14) 20%, color-mix(in srgb, var(--ec, #888) 55%, #0a0b14) 80%, transparent); text-shadow: 0 1px 2px #000; }
+.card .rarity-tag { position: absolute; left: 0; right: 0; top: 119px; font-size: 7px; text-align: center; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.card .skills { position: absolute; left: 26px; right: 26px; top: 128px; font-size: 8px; line-height: 10px; text-align: center; color: #9fd8ff; font-weight: 700; white-space: normal; overflow: hidden; max-height: 20px; }
+.card .ult-line { position: absolute; left: 22px; right: 22px; top: 13px; font-size: 7.5px; text-align: center; color: #ffe14d; white-space: nowrap; overflow: hidden; z-index: 2; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
 .card .ult-line .ico { width: 9px; height: 9px; vertical-align: -1px; }
-.card .rules { position: absolute; left: 6px; right: 6px; top: 104px; font-size: 9.5px; line-height: 12px; text-align: center; color: #dbe6ff; }
-.card .stats { position: absolute; left: 3px; right: 3px; bottom: 3px; height: 30px; display: flex; gap: 2px; }
-.card .stat { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1px; border-radius: 5px; background: #0b0d18; border: 1px solid #ffffff1c; }
-.card .stat .ico { width: 13px; height: 13px; }
-.card .stat b { font-size: 17px; font-weight: 900; line-height: 1; text-shadow: 0 1px 2px #000; }
-.card .stat.atk { box-shadow: inset 0 -3px #ff4d3d; }
-.card .stat.def { box-shadow: inset 0 -3px #1d6fd6; }
-.card .stat.hp { box-shadow: inset 0 -3px #14a34a; }
-.card .stat.hp.hurt b { color: #ff8a8a; }
-.card .stat.up b { color: #7dff9e; }
-.card .stat.down b { color: #ff8a8a; }
+.card .rules { position: absolute; left: 6px; right: 6px; top: 129px; font-size: 9px; line-height: 11px; text-align: center; color: #dbe6ff; }
+.card .stats { position: absolute; left: 0; right: 0; bottom: 0; height: 0; }
+.card .stat { position: absolute; display: grid; place-items: center; }
+.card .stat .ico { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .95; filter: drop-shadow(0 2px 2px #000); }
+.card .stat b { position: relative; font-size: 17px; font-weight: 900; line-height: 1; color: #fff; text-shadow: 0 0 3px #000, 0 1px 2px #000, 0 0 1px #000; }
+.card .stat.atk { left: -7px; bottom: -7px; width: 34px; height: 34px; }
+.card .stat.hp { right: -7px; bottom: -7px; width: 34px; height: 34px; }
+.card .stat.def { left: 50%; bottom: -5px; width: 24px; height: 24px; transform: translateX(-50%); }
+.card .stat.def b { font-size: 13px; }
+.card .stat.hp.hurt b { color: #ffb3b3; }
+.card .stat.up b { color: #b6ffc8; }
+.card .stat.down b { color: #ffb3b3; }
+.card.el-plasma { --ec: #ff5a2a; } .card.el-cryo { --ec: #38d9ff; } .card.el-bio { --ec: #5dff7a; } .card.el-void { --ec: #b45cff; } .card.el-solar { --ec: #ffd23f; }
+.card.util-weapon { --ec: #ff5a2a; } .card.util-armor { --ec: #3fa2ff; } .card.util-core { --ec: #ff3dd8; } .card.util-tactic { --ec: #b9a6ff; }
 .card.el-plasma .art { box-shadow: inset 0 -12px 18px -10px #ff5a2a; }
 .card.el-cryo .art { box-shadow: inset 0 -12px 18px -10px #38d9ff; }
 .card.el-bio .art { box-shadow: inset 0 -12px 18px -10px #5dff7a; }
 .card.el-void .art { box-shadow: inset 0 -12px 18px -10px #b45cff; }
 .card.el-solar .art { box-shadow: inset 0 -12px 18px -10px #ffd23f; }
-.form-tag { position: absolute; left: 3px; bottom: 3px; font-size: 7px; font-weight: 900; letter-spacing: 1px; padding: 1px 4px; border-radius: 3px; }
+.form-tag { position: absolute; left: 3px; bottom: 3px; z-index: 1; font-size: 7px; font-weight: 900; letter-spacing: 1px; padding: 1px 4px; border-radius: 3px; }
 .form-tag.evolved { background: #5dff7a; color: #062010; }
 .form-tag.awakened { background: linear-gradient(90deg, #ffe08a, #ff3d7f); color: #200814; }
 .form-tag.fused { background: linear-gradient(90deg, #c26bff, #38d9ff); color: #10061c; }
@@ -41,11 +41,11 @@
 .card .chip .ico { width: 14px; height: 14px; filter: drop-shadow(0 0 2px #000); }
 .card .parts { position: absolute; left: 4px; top: 24px; display: flex; flex-direction: column; gap: 2px; z-index: 2; }
 .card .part-pip .ico { width: 13px; height: 13px; background: #0b0d18cc; border-radius: 3px; }
-.card .charge { position: absolute; left: 22px; right: 22px; top: 70px; height: 6px; display: flex; gap: 2px; z-index: 2; }
+.card .charge { position: absolute; left: 24px; right: 24px; top: 4px; height: 6px; display: flex; gap: 2px; z-index: 2; }
 .card .charge i { flex: 1; background: #00000099; border: 1px solid #ffe14d66; transform: skewX(-20deg); }
 .card .charge i.on { background: #ffe14d; box-shadow: 0 0 5px #ffe14d; }
 .card .charge.full i { animation: pulse .6s infinite; }
-.card .evo-meter { position: absolute; right: 3px; bottom: 36px; font-size: 6.5px; color: #8fffb0; font-weight: 800; }
+.card .evo-meter { position: absolute; right: 6px; top: 94px; background: #000a; padding: 0 2px; border-radius: 2px; font-size: 6.5px; color: #8fffb0; font-weight: 800; }
 .card .hand-key { position: absolute; left: 50%; transform: translateX(-50%); bottom: -20px; }
 .card.in-hand.unaffordable { filter: brightness(.55) saturate(.6); }
 .card.in-hand.playable { box-shadow: 0 0 0 2px #5dff7a, 0 0 16px #5dff7a88, 0 6px 14px #000a; }
@@ -71,3 +71,7 @@
 @keyframes blink { 92% { opacity: 1; } 95% { opacity: .2; } }
 .creature-svg .spin { transform-box: fill-box; transform-origin: center; animation: spin 6s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.card .cost { position: absolute; left: -10px; top: -10px; width: 32px; height: 34px; display: grid; place-items: center; font-size: 18px; font-weight: 900; color: #fff; z-index: 3;
+  background: linear-gradient(#c9b8ff, #5a3cff); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); text-shadow: 0 1px 2px #000; }
+.card .elem, .card .kind-badge { position: absolute; right: -8px; top: -8px; width: 27px; height: 27px; border-radius: 50%; display: grid; place-items: center; background: #0b0d18; border: 2px solid var(--ec, var(--rc)); z-index: 3; box-shadow: 0 0 6px var(--ec, #000); }
+.card .kind-badge .ico { width: 16px; height: 16px; }
