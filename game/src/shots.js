@@ -5,6 +5,8 @@
 import { DECKS } from './data/cards.js';
 import { newGame, playCard, findUnit } from './engine/rules.js';
 import { overrideSeen } from './collection.js';
+import { creatureSVG } from './art/creatures.js';
+import { card } from './data/cards.js';
 
 /** Plays `id` for player `idx` into `slot` (or onto unit `uid` for a part), paying nothing. */
 function put(state, idx, id, target) {
@@ -72,7 +74,27 @@ export async function runShot(name, ctx) {
     particles.ring(at.x, at.y, '#ffb347', 110, 0.6, 6);
     const w = table.center(wyrm);
     particles.motes(w.x - 60, w.y - 80, 120, 160, '#ffb347', 40);
-    particles.advance(0.2);
+    // The Ultimate mid-flight: the Wyrm's spirit rises from its socket and Nova Breath sweeps the enemy row.
+    const layer = document.querySelector('#table .floats-layer');
+    const ult = document.createElement('div');
+    ult.className = 'shot-ult';
+    ult.innerHTML = `<div class="ult-ghost">${creatureSVG(card('pyre_wyrm'), { bg: false })}</div>
+      <div class="ult-wave"></div><div class="ult-name"><small>ULTIMATE · PYRE WYRM MK-IX</small><b>NOVA BREATH</b></div>`;
+    layer.appendChild(ult);
+    document.querySelector('#table .table-bg').appendChild(ult.querySelector('.ult-wave'));
+    document.querySelector('#table .center-strip').style.visibility = 'hidden';
+    for (const u of state.players[1].board) {
+      if (!u) continue;
+      const c = table.center(u.uid);
+      particles.burst(c.x, c.y, { colors: ['#ff5a2a', '#ffb347', '#fff1c1'], count: 50, speed: 260, life: 1.1, gravity: -140 });
+      const n = document.createElement('div');
+      n.className = 'float dmg super static';
+      n.textContent = '-4';
+      n.style.left = `${c.x + 24}px`;
+      n.style.top = `${c.y - 30}px`;
+      layer.appendChild(n);
+    }
+    particles.advance(0.25);
     return;
   }
   const won = name === 'victory';
