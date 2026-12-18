@@ -51,14 +51,14 @@ function battle(ctx) {
   state.turn = 0;
   state.round = 8;
   state.log.push('— Round 8: You (8 Flux) —', 'HEX-9 summons Nihil, Void Reaper (mythic).', 'Nihil hacks Pulse Griffin: -2 ATK.', 'Pyre Wyrm MK-IX is fully charged!');
-  return { state, wyrm, nihil };
+  return { state, wyrm, nihil, hound };
 }
 
 export async function runShot(name, ctx) {
   const { table, particles } = ctx;
   if (name === 'title') { ctx.goTitle(); return; }
   if (name === 'album') { ctx.goAlbum(); return; }
-  const { state, wyrm, nihil } = battle(ctx);
+  const { state, wyrm, nihil, hound } = battle(ctx);
   ctx.app.state = state;
   ctx.show('table');
   table.setState(state);
@@ -94,6 +94,7 @@ export async function runShot(name, ctx) {
       n.style.top = `${c.y - 30}px`;
       layer.appendChild(n);
     }
+    table.showAttackPreview(hound, state.players[1].board[0].uid);
     particles.advance(0.25);
     return;
   }

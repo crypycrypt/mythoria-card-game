@@ -127,7 +127,7 @@ button.primary { background: linear-gradient(90deg, #ff3d7f, #b45cff); border-co
 .phase em { color: #9aa7b8; font-style: normal; font-size: 12px; margin-left: 6px; }
 .phase .rival, .intent .rival { color: #ff6a7f; font-weight: 900; }
 .intent { margin-top: 4px; font-size: 15px; color: #ffd6fb; }
-.log-panel { position: absolute; left: 14px; top: 116px; width: 262px; height: 430px; padding: 10px 12px; background: #0b0918cc; border: 1px solid #ffffff1a; border-radius: 10px; overflow: hidden; }
+.log-panel { position: absolute; left: 14px; top: 116px; width: 262px; height: 262px; padding: 10px 12px; background: #0b0918cc; border: 1px solid #ffffff1a; border-radius: 10px; overflow: hidden; }
 .log-panel h3 { font-size: 11px; letter-spacing: 3px; color: #38d9ff; margin-bottom: 6px; }
 .log-panel ol { list-style: none; font-size: 12px; line-height: 1.35; color: #b8c4da; }
 .log-panel li { margin-bottom: 4px; }
@@ -179,4 +179,22 @@ button.primary { background: linear-gradient(90deg, #ff3d7f, #b45cff); border-co
 .logo h1 { position: relative; }
 .logo h1::after { content: attr(data-text); position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #ffffffcc 50%, transparent 60%) -200% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3.5s ease-in-out infinite; }
 @keyframes shine { 0%, 30% { background-position: -200% 0; } 70%, 100% { background-position: 200% 0; } }
-.logo p { text-shadow: 0 0 12px #38d9ff, 0 0 2px #fff; }
+.logo p { display: inline-block; padding: 6px 22px; background: #05030ccc; border: 1px solid #38d9ff66; border-radius: 4px; text-shadow: 0 0 12px #38d9ff, 0 0 2px #fff; }
+
+/* ---- element wheel and attack preview ---- */
+.elem-wheel { position: absolute; left: 14px; top: 388px; width: 262px; height: 158px; padding: 8px 10px; background: #0b0918e6; border: 1px solid #ffe14d55; border-radius: 10px; text-align: center; }
+.elem-wheel h3 { font-size: 11px; letter-spacing: 2px; color: #ffe14d; }
+.elem-wheel .tri { position: relative; width: 120px; height: 90px; margin: 2px auto 0; float: left; margin-left: 8px; }
+.elem-wheel .tri svg { position: absolute; inset: 0; }
+.elem-wheel .tri span { position: absolute; }
+.elem-wheel .w-plasma { left: 6px; top: 8px; } .elem-wheel .w-cryo { right: 6px; top: 8px; } .elem-wheel .w-bio { left: 47px; bottom: 0; }
+.elem-wheel .duo { float: right; margin: 30px 14px 0 0; display: flex; align-items: center; gap: 6px; font-size: 22px; color: #ffe14d; }
+.elem-wheel small { position: absolute; left: 0; right: 0; bottom: 6px; font-size: 9.5px; color: #cbd6ec; }
+.attack-preview { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.attack-preview svg { position: absolute; inset: 0; filter: drop-shadow(0 0 6px #ff5a2a); }
+.ap-label { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 5px; padding: 5px 10px; background: #120814f2; border: 2px solid #ffe14d; border-radius: 8px; box-shadow: 0 0 16px #ff5a2a; white-space: nowrap; }
+.ap-label .ico { width: 18px; height: 18px; }
+.ap-label b { font-size: 24px; font-weight: 900; color: #fff; }
+.ap-label em { font-style: normal; font-weight: 900; color: #ffe14d; font-size: 14px; }
+.ap-label span { color: #ff8a8a; font-weight: 800; font-size: 14px; }
+.ap-label strong { background: #ff3d5a; color: #fff; font-size: 12px; padding: 1px 5px; border-radius: 3px; }

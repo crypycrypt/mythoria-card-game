@@ -4,13 +4,24 @@
 // a card glides from deck to hand to socket on its own CSS transition.
 
 import { card } from '../data/cards.js';
-import { ELEMENTS } from '../data/elements.js';
+import { ELEMENTS, hasAdvantage } from '../data/elements.js';
 import {
-  attackTargets, canAwaken, canPlay, canUltimate, cardTargets, findUnit, unitStats, units,
+  attackTargets, canAwaken, canPlay, canUltimate, cardTargets, findUnit, unitStats, units, previewDamage, previewCounter,
   AWAKEN_COST, MAX_FLUX, SOCKETS,
 } from '../engine/rules.js';
 import { cardBackHTML, cardClasses, cardDetails, cardInner } from './cardView.js';
-import { ICONS } from '../art/icons.js';
+import { ICONS, elementIcon } from '../art/icons.js';
+
+/** The element wheel shown on the table: who beats whom, by colour and by shape. */
+function elementWheel() {
+  const i = (e) => elementIcon(e, 26);
+  return `<div class="elem-wheel"><h3>ELEMENT ADVANTAGE ×1.5</h3>
+    <div class="tri"><span class="w-plasma">${i('plasma')}</span><span class="w-cryo">${i('cryo')}</span><span class="w-bio">${i('bio')}</span>
+      <svg viewBox="0 0 120 90"><path d="M38,20 L80,20" stroke="#ffe14d" stroke-width="2.5" marker-end="url(#wh)"/><path d="M96,34 L72,70" stroke="#ffe14d" stroke-width="2.5" marker-end="url(#wh)"/><path d="M48,70 L24,34" stroke="#ffe14d" stroke-width="2.5" marker-end="url(#wh)"/>
+      <defs><marker id="wh" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#ffe14d"/></marker></defs></svg></div>
+    <div class="duo">${i('void')}<b>⇄</b>${i('solar')}</div>
+    <small>Plasma ▶ Cryo ▶ Bio ▶ Plasma · Void ⇄ Solar</small></div>`;
+}
 import { shake } from './particles.js';
 import { sfx } from '../audio/synth.js';
 
@@ -66,6 +77,7 @@ export class Table {
       <div class="deck-pile pile-0">${cardBackHTML()}<b class="count"></b></div>
       <div class="center-strip"><div class="phase"></div><div class="intent"></div></div>
       <div class="log-panel"><h3>BATTLE LOG</h3><ol></ol></div>
+      ${elementWheel()}
       <div class="inspector"><div class="insp-card"></div><div class="insp-text"></div><div class="insp-actions"></div></div>
       <button class="end-turn">END TURN <span class="keycap">E</span></button>
       <div class="help-strip"><span><b>1-8</b> hand</span><span><b>Q-T</b> your sockets</span><span><b>A-G</b> enemy</span><span><b>C</b> core</span><span><b>←→ Enter</b> cycle</span><span><b>U</b> ultimate</span><span><b>K</b> awaken</span><span><b>Esc</b> cancel</span><span><b>H</b> help</span></div>
@@ -149,8 +161,15 @@ export class Table {
       node = document.createElement('div');
       node.dataset.uid = uid;
       node.addEventListener('click', (e) => { e.stopPropagation(); this.clickCard(uid); });
-      node.addEventListener('mouseenter', () => { this.hoverUid = uid; this.render(); });
-      node.addEventListener('mouseleave', () => { if (this.hoverUid === uid) { this.hoverUid = null; this.render(); } });
+      node.addEventListener('mouseenter', () => {
+        this.hoverUid = uid;
+        if (this.sel.mode === 'attack' && attackTargets(this.state, 0, this.sel.uid).some((t) => t.uid === uid)) this.showAttackPreview(this.sel.uid, uid);
+        this.render();
+      });
+      node.addEventListener('mouseleave', () => {
+        this.clearAttackPreview();
+        if (this.hoverUid === uid) { this.hoverUid = null; this.render(); }
+      });
       node.style.transition = 'none';
       this.place(node, { ...from, s: 0.6, r: 0 });
       this.layer.appendChild(node);
@@ -751,6 +770,36 @@ export class Table {
     }
     this.busy = false;
     this.render();
+  }
+
+  /**
+   * Attack preview: a glowing arrow from attacker to target with the damage it deals (element
+   * advantage marked) and the counter-damage it takes, so every attack reads as a decision.
+   */
+  showAttackPreview(attackerUid, targetUid) {
+    this.clearAttackPreview();
+    const a = findUnit(this.state, attackerUid);
+    const t = findUnit(this.state, targetUid);
+    if (!a || !t) return;
+    const from = this.center(attackerUid);
+    const to = this.center(targetUid);
+    const dmg = previewDamage(a.unit, t.unit);
+    const counter = previewCounter(a.unit, t.unit);
+    const adv = hasAdvantage(card(a.unit.id).element, card(t.unit.id).element);
+    const kills = dmg >= unitStats(t.unit).hp && !t.unit.shieldUp;
+    const mx = (from.x + to.x) / 2 + (from.x === to.x ? -70 : 0);
+    const my = (from.y + to.y) / 2;
+    const el = document.createElement('div');
+    el.className = 'attack-preview';
+    el.innerHTML = `<svg width="1280" height="720"><defs><marker id="ap-head" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ffe14d"/></marker></defs>
+      <path d="M${from.x},${from.y - 60} Q${mx},${my} ${to.x},${to.y + 70}" stroke="#ff5a2a" stroke-width="10" fill="none" opacity=".45"/>
+      <path d="M${from.x},${from.y - 60} Q${mx},${my} ${to.x},${to.y + 70}" stroke="#ffe14d" stroke-width="4" fill="none" stroke-dasharray="14 8" marker-end="url(#ap-head)"/></svg>
+      <div class="ap-label" style="left:${mx - 8}px;top:${my}px">${ICONS.atk}<b>${t.unit.shieldUp ? 'SHIELD' : dmg}</b>${adv ? '<em>×1.5</em>' : ''}<span>↩ ${counter}</span>${kills ? '<strong>KO</strong>' : ''}</div>`;
+    this.floats.appendChild(el);
+  }
+
+  clearAttackPreview() {
+    this.floats.querySelectorAll('.attack-preview').forEach((n) => n.remove());
   }
 
   /** The rival's plan, shown in the centre strip before it acts. */
