@@ -154,3 +154,29 @@ button.primary { background: linear-gradient(90deg, #ff3d7f, #b45cff); border-co
 .cards-layer, .floats-layer { position: absolute; inset: 0; pointer-events: none; }
 .cards-layer > * { pointer-events: auto; }
 .floats-layer { z-index: 60; }
+
+/* ---- title: living layer (rays, embers, glowing heroes, card fans, logo shine) ---- */
+.title-bg .rays { position: absolute; left: 640px; top: 270px; width: 1600px; height: 1600px; margin: -800px 0 0 -800px; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #ff3d7f33 0 6deg, transparent 6deg 18deg, #ffd23f22 18deg 22deg, transparent 22deg 30deg);
+  mask: radial-gradient(circle, #000 10%, transparent 60%); animation: rays 40s linear infinite; }
+@keyframes rays { to { transform: rotate(360deg); } }
+.title-bg .sun { box-shadow: 0 0 120px 30px #ff3d7f88, 0 0 240px 80px #b45cff44; }
+.embers i { position: absolute; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); box-shadow: 0 0 8px 2px var(--c); animation: ember var(--t) linear var(--d) infinite; z-index: 4; }
+@keyframes ember { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(40px, -720px); opacity: 0; } }
+.hero.el-void { filter: drop-shadow(0 0 22px #b45cff) drop-shadow(0 0 4px #fff8); }
+.hero.el-plasma { filter: drop-shadow(0 0 22px #ff5a2a) drop-shadow(0 0 4px #fff8); }
+.hero.el-cryo { filter: drop-shadow(0 0 22px #38d9ff) drop-shadow(0 0 4px #fff8); }
+.hero.h0 { left: 470px; top: -40px; width: 340px; height: 280px; }
+.hero.h1 { left: 230px; top: 20px; }
+.hero.h2 { left: 750px; top: 20px; }
+.fan-card { position: absolute; top: 330px; z-index: 5; transform-origin: 50% 120%; animation: fanbob 5s ease-in-out infinite; }
+.fan-card .card { position: relative; transform: scale(1.35); box-shadow: 0 0 22px var(--rc), 0 10px 20px #000; }
+.fan-card.left { left: 60px; } .fan-card.right { left: 1080px; }
+.fan-card.left.f0 { transform: rotate(-22deg) translate(-30px, 20px); } .fan-card.left.f1 { transform: rotate(-8deg) translate(30px, -10px); } .fan-card.left.f2 { transform: rotate(6deg) translate(90px, -20px); }
+.fan-card.right.f0 { transform: rotate(-6deg) translate(-90px, -20px); } .fan-card.right.f1 { transform: rotate(8deg) translate(-30px, -10px); } .fan-card.right.f2 { transform: rotate(22deg) translate(30px, 20px); }
+.fan-card.f1 { animation-delay: -1.6s; } .fan-card.f2 { animation-delay: -3.2s; }
+@keyframes fanbob { 50% { margin-top: -10px; } }
+.logo h1 { position: relative; }
+.logo h1::after { content: attr(data-text); position: absolute; inset: 0; background: linear-gradient(100deg, transparent 40%, #ffffffcc 50%, transparent 60%) -200% 0 / 200% 100% no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3.5s ease-in-out infinite; }
+@keyframes shine { 0%, 30% { background-position: -200% 0; } 70%, 100% { background-position: 200% 0; } }
+.logo p { text-shadow: 0 0 12px #38d9ff, 0 0 2px #fff; }

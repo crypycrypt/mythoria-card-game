@@ -13,9 +13,18 @@ const SHOWCASE = ['nihil', 'pyre_wyrm', 'cryo_seraph', 'aurum_leo', 'gaia_coloss
 export function renderTitle(root, { onPlay, onAlbum, onHowTo }) {
   const prog = albumProgress();
   const rec = record();
-  const heroes = SHOWCASE.map((id, i) => `<div class="hero h${i}">${creatureSVG(card(id), { bg: false })}</div>`).join('');
+  const heroes = SHOWCASE.slice(0, 3).map((id, i) => `<div class="hero h${i} el-${card(id).element}">${creatureSVG(card(id), { bg: false })}</div>`).join('');
+  const fan = (ids, side) => ids.map((id, i) => `<div class="fan-card ${side} f${i}">${cardElement(id).outerHTML}</div>`).join('');
+  let embers = '';
+  for (let i = 0; i < 46; i++) {
+    const x = (i * 97) % 1280;
+    const c = ['#ff3d7f', '#ffd23f', '#38d9ff', '#b45cff', '#ff5a2a'][i % 5];
+    embers += `<i style="left:${x}px;--c:${c};--d:${(i % 9) * -0.7}s;--t:${5 + (i % 5)}s;--s:${2 + (i % 4)}px"></i>`;
+  }
   root.innerHTML = `
-    <div class="title-bg"><div class="sun"></div><div class="city"></div><div class="grid-floor"></div></div>
+    <div class="title-bg"><div class="rays"></div><div class="sun"></div><div class="city"></div><div class="grid-floor"></div></div>
+    <div class="embers">${embers}</div>
+    ${fan(['aurum_leo', 'cryo_seraph', 'pyre_wyrm_x'], 'left')}${fan(['gaia_colossus', 'helios_drake', 'nihil_x'], 'right')}
     <div class="hero-row">${heroes}</div>
     <div class="logo"><h1 data-text="MYTHORIA">MYTHORIA</h1><p>NEON MYTHS · A BIOMECH CARD BATTLER</p></div>
     <nav class="menu">
